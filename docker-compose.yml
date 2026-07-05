@@ -1,0 +1,16 @@
+# VPS deployment (polling mode). Outbound-only: no ports are published, so the
+# bot has no inbound attack surface. Cost stays flat regardless of traffic.
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Mounted service-account key for Google Sheets auth.
+      GOOGLE_APPLICATION_CREDENTIALS: /service-account.json
+    volumes:
+      - ./service-account.json:/service-account.json:ro
+    # No `ports:` on purpose - polling needs nothing inbound.
+    # For webhook mode instead, set TRANSPORT=webhook in .env and uncomment:
+    # ports:
+    #   - "8080:8080"

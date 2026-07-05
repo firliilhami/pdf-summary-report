@@ -1,0 +1,19 @@
+# Secrets and local env
+.env
+*.local
+credentials.json
+
+
+# Build artifacts
+/bin/
+/server
+*.out
+
+# Editor
+.idea/
+.vscode/
+.DS_Store
+
+/file_samples/
+service-account.json
+/plans
